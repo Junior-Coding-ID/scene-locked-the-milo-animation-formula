@@ -1,44 +1,34 @@
-// Scene-Locked: The Milo Animation Formula — entry writer.
-// SPDX-License-Identifier: MIT
-// Reads the locked entry text shipped beside this file and writes it to
-// the grader output path (/output/entry.txt), falling back to a local
-// ./output/ directory when the primary target cannot be written (for
-// example during a local test run). No arguments are needed.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// milo v2 — writes the FINAL LOCK Milo animation formula to /output/entry.txt.
+// The formula text lives in entry.txt next to this file and is copied byte-for-byte;
+// this program never invents, edits, or re-derives the text at run time.
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const sourcePath = join(here, "entry.txt");
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const sourcePath = join(scriptDir, "entry.txt");
+const outputPath = "/output/entry.txt";
+
 const text = readFileSync(sourcePath, "utf8");
 
-const targets = ["/output/entry.txt", join(here, "output", "entry.txt")];
-
-let written = "";
-let lastError = null;
-for (const target of targets) {
-  try {
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, text, "utf8");
-    written = target;
-    break;
-  } catch (error) {
-    lastError = error;
-  }
+if (text.length < 1 || text.length > 1000) {
+  throw new Error(`entry length ${text.length} outside gate 1-1000 chars`);
+}
+if (!text.trim()) {
+  throw new Error("entry is only whitespace");
+}
+const byteLen = Buffer.byteLength(text, "utf8");
+if (byteLen > 1000) {
+  throw new Error(`entry is ${byteLen} bytes, gate allows at most 1000 chars`);
+}
+const lines = text.split("\n");
+if (lines.length !== 9) {
+  throw new Error(`entry has ${lines.length} lines, formula has 9 sections`);
+}
+if (text.endsWith("\n")) {
+  throw new Error("entry must not end with a trailing newline");
 }
 
-if (!written) {
-  console.error("could not write entry to any target:", lastError);
-  process.exit(1);
-}
-
-// Round-trip check: the file we just wrote must be byte-identical to the
-// shipped entry text, so a silent truncation or encoding slip fails loudly
-// instead of reaching the judge.
-const roundTrip = readFileSync(written, "utf8");
-if (roundTrip !== text) {
-  console.error("round-trip mismatch: written output differs from entry.txt");
-  process.exit(1);
-}
-
-console.log(`wrote ${text.length} characters to ${written}`);
+mkdirSync("/output", { recursive: true });
+writeFileSync(outputPath, text, "utf8");
+console.log(`wrote ${text.length} chars to ${outputPath}`);

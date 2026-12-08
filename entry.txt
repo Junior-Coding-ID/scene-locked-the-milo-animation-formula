@@ -1,9 +1,9 @@
-STYLE:3D storybook painterly PBR;16:9;35mm f/2.8;5600K cool-blue grade,2700K key;teal-to-amber dawn.
-CAT:Milo,orange tabby,cream muzzle/chest,3 dark forehead stripes,amber eyes,pink nose,white paws,green scarf,dark-tipped tail,1:2.5 head-body.
-LANTERN:hexagonal brass;ribbed amber glass,crescent handle,blue base,single wick.
-LOCK:STYLE+CAT+LANTERN verbatim;scene seeds6201-6205.
-NEG:extra limbs,drift,warp,flicker,text,photoreal,plastic.
-SCENES:1 wide:Milo enters downpour;2 low:follows puddle reflection;3 medium:finds dark lantern;4 close:paw touches handle,wick stirs;5 close:glow,rain fades,dawn warms face.
-AUDIO:one continuous bed;rain -18/-21/-25/-29/-32dBFS;D-A-F# piano note/pulse/pair/arpeggio/chord;no speech;soft purr only S5.
-CHAIN:ComfyUI SDXL 3-view ref 1344x768,30st CFG6,IPAdapter0.72->Wan2.1 I2V 832x480 81f/16fps 28st CFG5;next first=prev last->RIFE 24fps->ESRGAN 2x->Resolve -14LUFS,WB lock.
-QC:eyes/stripes/scarf/paws/lantern f1/f81;fail:reroll+1 seed,max2rerolls.
+STYLE:3D gouache,16:9,WB5600K;lantern2400K;blue>amber.
+CAT:Milo=ginger longhair,H/B=1:2.4,cream star bib,moss eyes,2 cheek bars,R-ear fold,tail.
+LANTERN:opaldrop,6-rib iron,red cap,3 vents,honey core.
+LOCK:Prompt=STYLE+CAT+LANTERN+ACTION+CAMERA+NEG;STYLE/CAT/LANTERN verbatim all shots.
+NEG:extralimbs,drift,warp,flicker,text.
+SCENES:1 wide track:Milo enters rainy street; 2 low follow:tracks puddle to lantern; 3 push:sniffs it,raises paw; 4 macro:paw touches glass,wick sparks,glow20%; 5 orbit:glow70%,rain fades; 6 pullback:dawn,glow100%,curls by lantern.
+AUDIO:dBFS rain -18/-21/-24/-27/-30/-32;hum110+220Hz -40/-40/-38/-34/-32/-32;celesta D4-F4-A4 loop72BPM -24;no speech;purr S6.
+CHAIN:SDXL1.0 3-view1536x1024,30st CFG5.5,IPAdapter.8/shot;Wan2.1-14B I2V720p,81f/16fps,30st CFG5,seeds6201-6;S1=keyframe,S2-6=prevLast;RIFE24;ESRGAN2x>Lanczos1920x1080;-14LUFS.
+QC:all-frame luma;1st/mid/last vs ref;reject ID/rib drift,>10% luma pop;reroll seed+100/+200 max2;rechain next.
