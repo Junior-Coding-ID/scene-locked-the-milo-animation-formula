@@ -1,0 +1,9 @@
+STYLE:3D storybook painterly PBR;16:9;35mm f/2.8;5600K cool-blue grade,2700K key;teal-to-amber dawn.
+CAT:Milo,orange tabby,cream muzzle/chest,3 dark forehead stripes,amber eyes,pink nose,white paws,green scarf,dark-tipped tail,1:2.5 head-body.
+LANTERN:hexagonal brass;ribbed amber glass,crescent handle,blue base,single wick.
+LOCK:STYLE+CAT+LANTERN verbatim;scene seeds6201-6205.
+NEG:extra limbs,drift,warp,flicker,text,photoreal,plastic.
+SCENES:1 wide:Milo enters downpour;2 low:follows puddle reflection;3 medium:finds dark lantern;4 close:paw touches handle,wick stirs;5 close:glow,rain fades,dawn warms face.
+AUDIO:one continuous bed;rain -18/-21/-25/-29/-32dBFS;D-A-F# piano note/pulse/pair/arpeggio/chord;no speech;soft purr only S5.
+CHAIN:ComfyUI SDXL 3-view ref 1344x768,30st CFG6,IPAdapter0.72->Wan2.1 I2V 832x480 81f/16fps 28st CFG5;next first=prev last->RIFE 24fps->ESRGAN 2x->Resolve -14LUFS,WB lock.
+QC:eyes/stripes/scarf/paws/lantern f1/f81;fail:reroll+1 seed,max2rerolls.
